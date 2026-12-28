@@ -1,0 +1,8 @@
+order = experts = figure
+order = simulator
+sequence uniform step priority | simulator: step priority
+NSFRV 1/3 1/2 1/2 | 0.497 0.497
+NFSRV 1/3 1/4 1/6 | 0.249 0.17
+NFRSV 1/3 1/4 1/3 | 0.254 0.333
+firewall before subnet: 2/3 1/2 1/2
+real agents, subnet before firewall: {('simple_ecs', True): 10, ('slb_ecs_redis', True): 10, ('eip_slb_ecs', True): 10, ('dual_zone_ecs_slb', True): 10, ('slb_ecs_rds', True): 10, ('dual_zone_ecs_slb_rds', True): 10}

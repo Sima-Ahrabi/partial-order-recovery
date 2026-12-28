@@ -1,0 +1,398 @@
+== Equal weights: five-task example (must be PASS)
+0<1 3<4 PASS
+== Section S2: samples, Algorithm 3.2 correct, intersection correct (seeds 11 and 27)
+100000,99497,323
+100000,99450,338
+== Section S7: the same with 10 and 11 runs
+100000,95018,143
+100000,94951,164
+100000,96847,174
+100000,96737,193
+== Section 5.2: 95% values of the intersection order (column q95)
+order,n,series_parallel,max_predecessors,rule,repetitions,median,q95,capped
+pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,uniform,1000,326,507,0
+pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,step,1000,71,113,0
+pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,priority,1000,20,33,0
+== Section 5.2: 25 and 26 runs
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,25,10000,9284,0
+step,25,10000,9954,1
+priority,25,10000,10000,7883
+uniform,26,10000,9512,0
+step,26,10000,9958,0
+priority,26,10000,10000,8299
+== Section 5.3: two chains between a first and a last task, 208 runs
+chains 5_25
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,208,1000,1000,0
+step,208,1000,4,0
+priority,208,1000,1000,1000
+chains 15_15
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,208,1000,1000,0
+step,208,1000,1000,0
+priority,208,1000,1000,1000
+chains 1_29
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,208,1000,997,997
+step,208,1000,0,0
+priority,208,1000,999,999
+== Section 5.3: accidental series cuts
+chains 5 and 25, N=208, uniform: samples 10000, correct 10000, with an accidental series cut 0 (last task of the second chain always last: 0), correct although there is a cut 0, wrong without a cut 0
+chains 5 and 25, N=208, step-by-step: samples 10000, correct 125, with an accidental series cut 9875 (last task of the second chain always last: 9875), correct although there is a cut 0, wrong without a cut 0
+chains 5 and 25, N=208, random priorities: samples 10000, correct 10000, with an accidental series cut 0 (last task of the second chain always last: 0), correct although there is a cut 0, wrong without a cut 0
+== Figure 3
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,5,2000,0,0
+step,5,2000,0,0
+priority,5,2000,8,0
+uniform,8,2000,0,0
+step,8,2000,40,0
+priority,8,2000,595,1
+uniform,10,2000,8,0
+step,10,2000,269,0
+priority,10,2000,1334,17
+uniform,13,2000,188,0
+step,13,2000,1041,0
+priority,13,2000,1862,136
+uniform,16,2000,691,0
+step,16,2000,1621,0
+priority,16,2000,1973,469
+uniform,20,2000,1444,0
+step,20,2000,1928,0
+priority,20,2000,1999,1012
+uniform,25,2000,1847,0
+step,25,2000,1993,1
+priority,25,2000,2000,1579
+uniform,30,2000,1972,0
+step,30,2000,1998,1
+priority,30,2000,2000,1843
+uniform,40,2000,2000,0
+step,40,2000,2000,41
+priority,40,2000,2000,1974
+uniform,50,2000,2000,0
+step,50,2000,2000,190
+priority,50,2000,2000,1998
+uniform,70,2000,2000,0
+step,70,2000,2000,1002
+priority,70,2000,2000,2000
+uniform,100,2000,2000,1
+step,100,2000,2000,1826
+priority,100,2000,2000,2000
+uniform,150,2000,2000,1
+step,150,2000,2000,1991
+priority,150,2000,2000,2000
+uniform,200,2000,2000,60
+step,200,2000,2000,2000
+priority,200,2000,2000,2000
+uniform,300,2000,2000,779
+step,300,2000,2000,2000
+priority,300,2000,2000,2000
+uniform,400,2000,2000,1602
+step,400,2000,2000,2000
+priority,400,2000,2000,2000
+uniform,500,2000,2000,1899
+step,500,2000,2000,2000
+priority,500,2000,2000,2000
+uniform,700,2000,2000,1994
+step,700,2000,2000,2000
+priority,700,2000,2000,2000
+uniform,1000,2000,2000,2000
+step,1000,2000,2000,2000
+priority,1000,2000,2000,2000
+== Section S5: checking new runs
+learned_from,method,N,repetitions,false_alarms_new_step,false_alarms_new_priority,false_alarms_new_uniform,false_relations,repetitions_with_missing_relation,exact
+uniform,algorithm,20,1000,0.0227,0.0293,0.0157,0.23,278,722
+uniform,intersection,20,1000,0.9718,0.9997,0.8190,88.37,0,0
+step,algorithm,20,1000,0.0003,0.0004,0.0002,0.00,24,976
+step,intersection,20,1000,0.6808,0.9393,0.3925,26.15,0,0
+priority,algorithm,20,1000,0.0001,0.0002,0.0001,0.00,1,999
+priority,intersection,20,1000,0.0583,0.1398,0.0258,1.05,0,534
+uniform,algorithm,30,1000,0.0019,0.0022,0.0014,0.02,14,986
+uniform,intersection,30,1000,0.9169,0.9973,0.6425,62.44,0,0
+step,algorithm,30,1000,0.0000,0.0000,0.0000,0.00,0,1000
+step,intersection,30,1000,0.4321,0.7878,0.1758,11.86,0,0
+priority,algorithm,30,1000,0.0000,0.0000,0.0000,0.00,0,1000
+priority,intersection,30,1000,0.0067,0.0181,0.0021,0.11,0,919
+uniform,algorithm,40,1000,0.0000,0.0000,0.0000,0.00,1,999
+uniform,intersection,40,1000,0.8507,0.9928,0.4978,47.78,0,0
+step,algorithm,40,1000,0.0000,0.0000,0.0000,0.00,0,1000
+step,intersection,40,1000,0.2602,0.5844,0.0840,5.82,0,12
+priority,algorithm,40,1000,0.0000,0.0000,0.0000,0.00,0,1000
+priority,intersection,40,1000,0.0006,0.0019,0.0002,0.01,0,991
+uniform,algorithm,100,1000,0.0000,0.0000,0.0000,0.00,0,1000
+uniform,intersection,100,1000,0.5436,0.9105,0.1804,17.09,0,0
+step,algorithm,100,1000,0.0000,0.0000,0.0000,0.00,0,1000
+step,intersection,100,1000,0.0063,0.0191,0.0013,0.10,0,908
+priority,algorithm,100,1000,0.0000,0.0000,0.0000,0.00,0,1000
+priority,intersection,100,1000,0.0000,0.0000,0.0000,0.00,0,1000
+uniform,algorithm,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
+uniform,intersection,300,1000,0.0609,0.1790,0.0152,1.03,0,381
+step,algorithm,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
+step,intersection,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
+priority,algorithm,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
+priority,intersection,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
+== Section S5: 506, 113 and 33 runs with more samples
+rule 0, N=506: exact in 95093 of 100000 = 0.9509
+rule 1, N=113: exact in 190463 of 200000 = 0.9523
+rule 2, N=33: exact in 191681 of 200000 = 0.9584
+== Section S5: accidental series cuts, 200000 samples
+chains 5 and 25, N=208, step-by-step: samples 200000, correct 2179, with an accidental series cut 197821 (last task of the second chain always last: 197821), correct although there is a cut 0, wrong without a cut 0
+== Proposition 4.3
+all samples, 3 tasks, 2 sequences: 6 samples, I series-parallel in 6, A = I in 6, counterexamples 0
+all samples, 3 tasks, 3 sequences: 21 samples, I series-parallel in 21, A = I in 21, counterexamples 0
+all samples, 3 tasks, 4 sequences: 56 samples, I series-parallel in 56, A = I in 56, counterexamples 0
+all samples, 4 tasks, 2 sequences: 24 samples, I series-parallel in 22, A = I in 22, counterexamples 0
+all samples, 4 tasks, 3 sequences: 300 samples, I series-parallel in 284, A = I in 284, counterexamples 0
+all samples, 4 tasks, 4 sequences: 2600 samples, I series-parallel in 2542, A = I in 2542, counterexamples 0
+all samples, 5 tasks, 2 sequences: 120 samples, I series-parallel in 90, A = I in 90, counterexamples 0
+all samples, 5 tasks, 3 sequences: 7260 samples, I series-parallel in 6021, A = I in 6021, counterexamples 0
+all samples, 5 tasks, 4 sequences: 295240 samples, I series-parallel in 274897, A = I in 274897, counterexamples 0
+all samples, 6 tasks, 2 sequences: 720 samples, I series-parallel in 394, A = I in 394, counterexamples 0
+all samples, 6 tasks, 3 sequences: 259560 samples, I series-parallel in 173904, A = I in 173904, counterexamples 0
+all samples, 7 tasks, 2 sequences: 5040 samples, I series-parallel in 1806, A = I in 1806, counterexamples 0
+all samples, 8 tasks, 2 sequences: 40320 samples, I series-parallel in 8558, A = I in 8558, counterexamples 0
+random samples, 6 to 12 tasks, 2 to 8 sequences: 200000 samples, I series-parallel in 73219, A = I in 73219, counterexamples 0
+== fast_algorithm.cpp against the separate exact program
+all samples, 3 tasks, 2 sequences: 6 samples, different answers 0
+all samples, 3 tasks, 3 sequences: 21 samples, different answers 0
+all samples, 3 tasks, 4 sequences: 56 samples, different answers 0
+all samples, 4 tasks, 2 sequences: 24 samples, different answers 0
+all samples, 4 tasks, 3 sequences: 300 samples, different answers 0
+all samples, 4 tasks, 4 sequences: 2600 samples, different answers 0
+all samples, 5 tasks, 2 sequences: 120 samples, different answers 0
+all samples, 5 tasks, 3 sequences: 7260 samples, different answers 0
+all samples, 5 tasks, 4 sequences: 295240 samples, different answers 0
+all samples, 6 tasks, 2 sequences: 720 samples, different answers 0
+all samples, 6 tasks, 3 sequences: 259560 samples, different answers 0
+all samples, 7 tasks, 2 sequences: 5040 samples, different answers 0
+all samples, 8 tasks, 2 sequences: 40320 samples, different answers 0
+random samples, 6 to 12 tasks, 2 to 8 sequences: 200000 samples, different answers 0
+random samples, 6 to 12 tasks, 9 to 30 sequences: 100000 samples, different answers 0
+== python/algorithm_example.py
+formula for h: correct for m=1,2,3
+exact q inside a chain, neighbours: ['2/9', '11/42', '11/42', '2/9'] [0.222, 0.262, 0.262, 0.222]
+exact q between the chains, a1 b5: 1/252  a1 b4: 1/42  a2 b5: 1/42  a1 b3: 1/12  a2 b4: 13/126
+sample of 15 runs, seed 2:
+   b1 b2 a1 a2 b3 b4 a3 b5 a4 a5
+   b1 a1 a2 b2 b3 b4 a3 a4 a5 b5
+   b1 b2 a1 a2 a3 b3 b4 a4 a5 b5
+   a1 b1 a2 b2 b3 a3 a4 a5 b4 b5
+   a1 b1 a2 a3 b2 b3 a4 b4 a5 b5
+   a1 a2 b1 b2 a3 a4 a5 b3 b4 b5
+   a1 a2 b1 b2 a3 b3 a4 b4 a5 b5
+   a1 a2 b1 a3 a4 b2 a5 b3 b4 b5
+   b1 a1 a2 a3 b2 b3 a4 b4 a5 b5
+   a1 b1 a2 a3 a4 a5 b2 b3 b4 b5
+   b1 b2 b3 a1 b4 b5 a2 a3 a4 a5
+   b1 a1 a2 a3 b2 b3 b4 a4 b5 a5
+   a1 b1 a2 b2 b3 a3 a4 b4 b5 a5
+   b1 a1 b2 a2 a3 b3 b4 b5 a4 a5
+   b1 b2 b3 a1 b4 a2 a3 a4 b5 a5
+algorithm correct: True | intersection correct: False | false dependencies in the intersection order: 5
+neighbours in a chain: {'a1a2': 0.266, 'a2a3': 0.245, 'a3a4': 0.248, 'a4a5': 0.269, 'b1b2': 0.182, 'b2b3': 0.277, 'b3b4': 0.288, 'b4b5': 0.219}
+false pairs: {'b1a3': 0.0639, 'a1b4': 0.0228, 'b1a4': 0.0138, 'a1b5': 0.0039, 'b1a5': 0.0035}
+smallest accepted t: 0.094 groups: [['b1', 'b2', 'b3', 'b4', 'b5'], ['a1', 'a2', 'a3', 'a4', 'a5']]
+300 further samples with 15 runs: algorithm correct 298, intersection order correct 0
+== python/lemma_2_1.py
+n=2: orders 2, pairs P inside Q 1, violations 0
+n=3: orders 7, pairs P inside Q 15, violations 0
+n=4: orders 40, pairs P inside Q 316, violations 0
+n=5: orders 357, pairs P inside Q 11571, violations 0
+One task x beside a chain of k tasks. Without / with the extra dependency "x before the last chain task":
+  k=2 uniform         x last: 1/3 / 0;  other sequences, probability with divided by without: from 3/2 to 3/2
+  k=2 step-by-step    x last: 1/4 / 0;  other sequences, probability with divided by without: from 1 to 2
+  k=2 random-priority x last: 1/3 / 0;  other sequences, probability with divided by without: from 1 to 3
+  k=3 uniform         x last: 1/4 / 0;  other sequences, probability with divided by without: from 4/3 to 4/3
+  k=3 step-by-step    x last: 1/8 / 0;  other sequences, probability with divided by without: from 1 to 2
+  k=3 random-priority x last: 1/4 / 0;  other sequences, probability with divided by without: from 1 to 4
+  k=4 uniform         x last: 1/5 / 0;  other sequences, probability with divided by without: from 5/4 to 5/4
+  k=4 step-by-step    x last: 1/16 / 0;  other sequences, probability with divided by without: from 1 to 2
+  k=4 random-priority x last: 1/5 / 0;  other sequences, probability with divided by without: from 1 to 5
+  k=5 uniform         x last: 1/6 / 0;  other sequences, probability with divided by without: from 6/5 to 6/5
+  k=5 step-by-step    x last: 1/32 / 0;  other sequences, probability with divided by without: from 1 to 2
+  k=5 random-priority x last: 1/6 / 0;  other sequences, probability with divided by without: from 1 to 6
+== python/lemma_2_2.py
+1. Smallest possible sum of the two errors, compared with (1-d)^N (exact)
+   n=3, N in (1, 2, 3, 4): cases 180, equal 180
+   n=4, N in (1, 2): cases 1896, equal 1896
+2. One task beside a chain of 20 tasks (21 tasks), error at most 5%: necessary runs
+   random priorities 48
+   step-by-step 2414435
+   uniform (conditional bound) 61
+3. Orders on 4 tasks without the pattern a<c, b<c, b<d are exactly the series-parallel orders
+   n=4: orders 40, series-parallel 35, exceptions 0
+   n=5: orders 357, series-parallel 223, exceptions 0
+4. Intersection: is it always a partial order that contains P, and is its error at most n(n-1)(1-p)^N? (n=4, N=2, exact)
+   violations 0
+== python/two_orders_exact.py
+chain of 2 {'uniform': 8, 'random priorities': 7, 'step-by-step': 10}
+chain of 3 {'uniform': 11, 'random priorities': 9, 'step-by-step': 20}
+chain of 4 {'uniform': 14, 'random priorities': 11, 'step-by-step': 41}
+chain of 5 {'uniform': 17, 'random priorities': 13, 'step-by-step': 83}
+chain of 20 {'uniform': 61, 'random priorities': 48, 'step-by-step': 2735279}
+uniform best error with 60 runs 0.05082  with 61 runs 0.04851
+random priorities best error with 47 runs 0.05047  with 48 runs 0.04807
+== python/equation_4.py
+n=2: pairs in different parallel parts 2, violations 0
+n=3: pairs in different parallel parts 18, violations 0
+n=4: pairs in different parallel parts 168, violations 0
+n=5: pairs in different parallel parts 1940, violations 0
+== python/lemma_3_5.py
+n shapes covers min_all min_parallel
+2 2 1 1/6 none
+3 5 7 1/8 1/6
+4 15 38 1/10 1/8
+5 48 184 1/12 1/10
+6 167 869 1/14 1/12
+7 602 4010 1/16 1/14
+8 2256 18414 1/18 1/16
+== python/theorem_3_3.py
+inequality, 24 orders: violations 0 , equality in 10
+two single tasks, pair 0,1, N=2: E[1_F 4^(M qhat)] = 0.3150 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+two single tasks, pair 0,1, N=3: E[1_F 4^(M qhat)] = 0.1575 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+two single tasks, pair 0,1, N=4: E[1_F 4^(M qhat)] = 0.0992 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+two single tasks, pair 0,1, N=5: E[1_F 4^(M qhat)] = 0.0496 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+two single tasks, pair 0,1, N=6: E[1_F 4^(M qhat)] = 0.0312 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+two single tasks, pair 0,1, N=7: E[1_F 4^(M qhat)] = 0.0156 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chain of 2 and one task, pair 0,2, N=2: E[1_F 4^(M qhat)] = 0.5300 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 0,2, N=3: E[1_F 4^(M qhat)] = 0.3530 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 0,2, N=4: E[1_F 4^(M qhat)] = 0.2809 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 0,2, N=5: E[1_F 4^(M qhat)] = 0.1870 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 1,2, N=2: E[1_F 4^(M qhat)] = 0.1466 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 1,2, N=3: E[1_F 4^(M qhat)] = 0.0489 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 1,2, N=4: E[1_F 4^(M qhat)] = 0.0215 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 1,2, N=5: E[1_F 4^(M qhat)] = 0.0072 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 2,0, N=2: E[1_F 4^(M qhat)] = 0.1466 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 2,0, N=3: E[1_F 4^(M qhat)] = 0.0489 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 2,0, N=4: E[1_F 4^(M qhat)] = 0.0215 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 2,0, N=5: E[1_F 4^(M qhat)] = 0.0072 (must be <=1), mean of qhat = 0.6667, reversal within a run = 0.6667, equal: True
+chain of 2 and one task, pair 2,1, N=2: E[1_F 4^(M qhat)] = 0.5300 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 2,1, N=3: E[1_F 4^(M qhat)] = 0.3530 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 2,1, N=4: E[1_F 4^(M qhat)] = 0.2809 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chain of 2 and one task, pair 2,1, N=5: E[1_F 4^(M qhat)] = 0.1870 (must be <=1), mean of qhat = 0.3333, reversal within a run = 0.3333, equal: True
+chains 2+2, pair 0,3, N=2: E[1_F 4^(M qhat)] = 0.7766 (must be <=1), mean of qhat = 0.1667, reversal within a run = 0.1667, equal: True
+chains 2+2, pair 0,3, N=3: E[1_F 4^(M qhat)] = 0.6464 (must be <=1), mean of qhat = 0.1667, reversal within a run = 0.1667, equal: True
+chains 2+2, pair 0,3, N=4: E[1_F 4^(M qhat)] = 0.6028 (must be <=1), mean of qhat = 0.1667, reversal within a run = 0.1667, equal: True
+chains 2+2, pair 0,2, N=2: E[1_F 4^(M qhat)] = 0.3157 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 0,2, N=3: E[1_F 4^(M qhat)] = 0.1577 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 0,2, N=4: E[1_F 4^(M qhat)] = 0.0996 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 1,3, N=2: E[1_F 4^(M qhat)] = 0.3157 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 1,3, N=3: E[1_F 4^(M qhat)] = 0.1577 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 1,3, N=4: E[1_F 4^(M qhat)] = 0.0996 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+chains 2+2, pair 3,0, N=2: E[1_F 4^(M qhat)] = 0.0389 (must be <=1), mean of qhat = 0.8333, reversal within a run = 0.8333, equal: True
+chains 2+2, pair 3,0, N=3: E[1_F 4^(M qhat)] = 0.0065 (must be <=1), mean of qhat = 0.8333, reversal within a run = 0.8333, equal: True
+chains 2+2, pair 3,0, N=4: E[1_F 4^(M qhat)] = 0.0015 (must be <=1), mean of qhat = 0.8333, reversal within a run = 0.8333, equal: True
+chains 3+2, pair 0,4, N=2: E[1_F 4^(M qhat)] = 0.8744 (must be <=1), mean of qhat = 0.1000, reversal within a run = 0.1000, equal: True
+chains 3+2, pair 0,4, N=3: E[1_F 4^(M qhat)] = 0.7861 (must be <=1), mean of qhat = 0.1000, reversal within a run = 0.1000, equal: True
+chains 3+2, pair 2,3, N=2: E[1_F 4^(M qhat)] = 0.0144 (must be <=1), mean of qhat = 0.9000, reversal within a run = 0.9000, equal: True
+chains 3+2, pair 2,3, N=3: E[1_F 4^(M qhat)] = 0.0014 (must be <=1), mean of qhat = 0.9000, reversal within a run = 0.9000, equal: True
+chains 3+2, pair 1,4, N=2: E[1_F 4^(M qhat)] = 0.5781 (must be <=1), mean of qhat = 0.3000, reversal within a run = 0.3000, equal: True
+chains 3+2, pair 1,4, N=3: E[1_F 4^(M qhat)] = 0.4040 (must be <=1), mean of qhat = 0.3000, reversal within a run = 0.3000, equal: True
+three single tasks, pair 0,1, N=2: E[1_F 4^(M qhat)] = 0.3165 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+three single tasks, pair 0,1, N=3: E[1_F 4^(M qhat)] = 0.1580 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+three single tasks, pair 0,1, N=4: E[1_F 4^(M qhat)] = 0.1001 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+three single tasks, pair 0,1, N=5: E[1_F 4^(M qhat)] = 0.0500 (must be <=1), mean of qhat = 0.5000, reversal within a run = 0.5000, equal: True
+0.735*ln4 = 1.0189263554231196  0.735*(3-ln4) = 1.1860736445768805  smallest N: 24 ln 8 = 49.906597000316054  floor(51/2)/51 = 0.49019607843137253
+n = 10 , 12n ln(2n^2/0.05) = 995.2859568122433 -> 996
+n = 41 , 12n ln(2n^2/0.05) = 5469.083605061095 -> 5470
+p = 27841/536870912 expected 27841/2^29: True 5.1857903599739075e-05
+bound for 208 runs 0.010728755551962621 necessary runs 57766.59657911752 57767
+two parallel parts with a and c tasks: largest probability of one count of a-tasks in the first k positions, compared with 1-1/u
+violations 0 , equal 41
+== python/proposition_3_6.py
+1. Best possible average success over the family (all data, exact) compared with the formula in the proof
+   n=4 N=1 uniform            best 5/12 formula 5/12 equal True
+   n=4 N=2 uniform            best 161/288 formula 161/288 equal True
+   n=4 N=3 uniform            best 2323/3456 formula 2323/3456 equal True
+   n=4 N=1 random priorities  best 5/12 formula 5/12 equal True
+   n=4 N=2 random priorities  best 161/288 formula 161/288 equal True
+   n=4 N=3 random priorities  best 2323/3456 formula 2323/3456 equal True
+   n=5 N=1 uniform            best 3/8 formula 3/8 equal True
+   n=5 N=2 uniform            best 391/800 formula 391/800 equal True
+   n=5 N=1 random priorities  best 3/8 formula 3/8 equal True
+   n=5 N=2 random priorities  best 391/800 formula 391/800 equal True
+   n=6 N=1 uniform            best 7/32 formula 7/32 equal True
+   n=6 N=1 random priorities  best 7/32 formula 7/32 equal True
+2. The bound in the proposition: exact best average success at N = floor((k/4) ln m), compared with 1/2+exp(-sqrt(m)/2)/2
+   n=4 N=0 exact 0.25000 bound 0.7465
+   n=8 N=1 exact 0.11250 bound 0.6839
+   n=16 N=4 exact 0.03002 bound 0.6216
+   n=32 N=11 exact 0.00250 bound 0.5677
+   n=64 N=27 exact 0.00003 bound 0.5296
+   smallest N with exact best average success at least 95%:
+   n=8: 23  (n ln n = 17, theorem for uniform sampling asks 753, random priorities 41)
+   n=16: 53  (n ln n = 44, theorem for uniform sampling asks 1773, random priorities 92)
+   n=32: 123  (n ln n = 111, theorem for uniform sampling asks 4078, random priorities 207)
+   n=64: 278  (n ln n = 266, theorem for uniform sampling asks 9221, random priorities 458)
+3. Theorem 3.7: two chains with one cross dependency, number of violating sequences
+   n=4: C_n=6, violating 1
+   n=5: C_n=10, violating 1
+   n=6: C_n=20, violating 1
+   n=7: C_n=35, violating 1
+   n=8: C_n=70, violating 1
+   n=9: C_n=126, violating 1
+== python/proposition_3_6_laws.py
+n=4, empty S, probability c1 is first: 1/2 1/3
+n=4 matched set laws 4/4, different full laws 3/4
+n=5 matched set laws 4/4, different full laws 4/4
+n=6 matched set laws 8/8, different full laws 8/8
+n=7 matched set laws 8/8, different full laws 8/8
+n=8 matched set laws 16/16, different full laws 16/16
+== python/section_4.py
+Theorem 4.1 and 4.2
+  n=2, 2 orders: Pr[x before y]<2^-j: 0; more than k+1 tasks with n-k: 0; lowest priority not after all incomparable tasks: 0; n coordinated runs wrong: 0; largest error bound at 2^(n+1) runs 0.0078
+  n=3, 7 orders: Pr[x before y]<2^-j: 0; more than k+1 tasks with n-k: 0; lowest priority not after all incomparable tasks: 0; n coordinated runs wrong: 0; largest error bound at 2^(n+1) runs 0.0101
+  n=4, 40 orders: Pr[x before y]<2^-j: 0; more than k+1 tasks with n-k: 0; lowest priority not after all incomparable tasks: 0; n coordinated runs wrong: 0; largest error bound at 2^(n+1) runs 0.0140
+  n=5, 357 orders: Pr[x before y]<2^-j: 0; more than k+1 tasks with n-k: 0; lowest priority not after all incomparable tasks: 0; n coordinated runs wrong: 0; largest error bound at 2^(n+1) runs 0.0163
+  sum k(k+1)e^(-4k) = 0.0387
+Proposition 4.4: runs under Q and P_i are equal, with all sets of available tasks, unless z_i is the last z under Q
+  n=3: comparisons 4, violations 0
+  n=4: comparisons 18, violations 0
+  n=5: comparisons 96, violations 0
+  n=6: comparisons 600, violations 0
+Numbers: step-by-step, necessary at 5%: {10: 1178, 20: 1207217, 30: 1236190958} | random priorities, enough: {10: 53, 20: 120, 30: 192} | every scheduler, necessary: {10: 9, 20: 18, 30: 28}
+== python/section_4_second.py
+2 tasks, 2 orders with fixed first run, 2 ordered incomparable pairs, no violations
+3 tasks, 7 orders with fixed first run, 22 ordered incomparable pairs, no violations
+4 tasks, 40 orders with fixed first run, 260 ordered incomparable pairs, no violations
+5 tasks, 357 orders with fixed first run, 3968 ordered incomparable pairs, no violations
+6 tasks, 4824 orders with fixed first run, 82088 ordered incomparable pairs, no violations
+49144 tested-set and output combinations, no violations
+10 tasks, universal lower bound at 95 percent: 9
+20 tasks, universal lower bound at 95 percent: 18
+30 tasks, universal lower bound at 95 percent: 28
+== python/inductive_miner.py
+k=2: 6 = C(4,2) sequences; a2 directly before b1 in 1; IMbase correct with all sequences: True, with all sequences except this one: False
+k=3: 20 = C(6,3) sequences; a3 directly before b1 in 1; IMbase correct with all sequences: True, with all sequences except this one: False
+k=4: 70 = C(8,4) sequences; a4 directly before b1 in 1; IMbase correct with all sequences: True, with all sequences except this one: False
+k=5: 252 = C(10,5) sequences; a5 directly before b1 in 1; IMbase correct with all sequences: True, with all sequences except this one: False
+rule against IMbase: 400 samples, IMbase correct in 209, different answers 0
+chains of 5 tasks, N=15, 100000 samples: Inductive Miner correct 0.0000, intersection correct 0.0033, formula of Section S2 0.0031
+chains of 5 tasks, N=100, 100000 samples: Inductive Miner correct 0.0060, intersection correct 0.1071, formula of Section S2 0.1069
+chains of 5 tasks, N=500, 100000 samples: Inductive Miner correct 0.5510, intersection correct 0.7412, formula of Section S2 0.7447
+chains of 5 tasks, N=924, 100000 samples: Inductive Miner correct 0.9030, intersection correct 0.9503, formula of Section S2 0.9499
+chains of 5 tasks, N=925, 100000 samples: Inductive Miner correct 0.9014, intersection correct 0.9490, formula of Section S2 0.9501
+chains of 5 tasks, N=1200, 100000 samples: Inductive Miner correct 0.9660, intersection correct 0.9829, formula of Section S2 0.9831
+chains of 5 tasks, N=1300, 100000 samples: Inductive Miner correct 0.9769, intersection correct 0.9888, formula of Section S2 0.9887
+chains of 5 tasks, N=1400, 100000 samples: Inductive Miner correct 0.9846, intersection correct 0.9926, formula of Section S2 0.9924
+== python/miner_1098.py
+252 sequences, 50 relations; number of sequences for each relation: [(1, 4), (5, 8), (15, 8), (16, 4), (30, 8), (35, 8), (36, 2), (40, 4), (70, 4)]
+   a1 -> b5 only in b1 b2 b3 b4 a1 b5 a2 a3 a4 a5
+   a5 -> b1 only in a1 a2 a3 a4 a5 b1 b2 b3 b4 b5
+   b5 -> a1 only in b1 b2 b3 b4 b5 a1 a2 a3 a4 a5
+   b1 -> a5 only in a1 a2 a3 a4 b1 a5 b2 b3 b4 b5
+  different sequences: True
+925 lower 0.9026150450957223 upper 0.9026154542992547
+1097 lower 0.9499315638609505 upper 0.9499315768902875
+1098 lower 0.950126503883478 upper 0.9501265166542965
+upper bound at 1097 below 0.95: True ; lower bound at 1098 at least 0.95: True
+intersection: 924 0.9498830443587799  925 0.9500794030969315
+relations with at most 5 sequences: 12
+partial sums at 1098: [1.0, 0.9491826026760094, 0.9501342752248055, 0.9501264921436322, 0.9501265155945646]
+k 3 sequences 20 relations 18 seen once 4 next smallest 3
+k 4 sequences 70 relations 32 seen once 4 next smallest 4
+k 5 sequences 252 relations 50 seen once 4 next smallest 5
+k 6 sequences 924 relations 72 seen once 4 next smallest 6
+k 7 sequences 3432 relations 98 seen once 4 next smallest 7
+k 8 sequences 12870 relations 128 seen once 4 next smallest 8

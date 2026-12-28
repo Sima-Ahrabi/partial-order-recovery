@@ -1,0 +1,13 @@
+run T01_38a510 simple_ecs valid after projection
+run T01_ab22f8 simple_ecs valid after projection
+run T03_2e7b84 slb_ecs_redis not valid after projection
+run T04_ca04cd eip_slb_ecs valid after projection
+run T04_2c020b eip_slb_ecs valid after projection
+run T05_801a88 dual_zone_ecs_slb not valid after projection
+run T05_782f83 dual_zone_ecs_slb not valid after projection
+runs 60
+first subnet before first firewall 60
+all task labels present 7
+all present with repeated labels 3
+valid after projection 4
+valid without projection 0

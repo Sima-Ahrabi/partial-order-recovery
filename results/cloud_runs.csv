@@ -1,0 +1,13 @@
+task,steps,relations,rule,repetitions,median,q95,max,api_calls_per_run
+simple_ecs,5,8,priority,1000,3,8,20,9.2
+simple_ecs,5,8,step,1000,4,10,21,8.8
+dual_zone_ecs_slb,7,15,priority,1000,5,13,36,15.2
+dual_zone_ecs_slb,7,15,step,1000,9,30,92,13.9
+eip_slb_ecs,9,18,priority,1000,9,24,73,21.5
+eip_slb_ecs,9,18,step,1000,36,136,370,18.2
+slb_ecs_redis,9,20,priority,1000,8,18,41,22.1
+slb_ecs_redis,9,20,step,1000,15,38,69,19.3
+dual_zone_ecs_slb_rds,10,23,priority,1000,9,18,32,26.0
+dual_zone_ecs_slb_rds,10,23,step,1000,18,41,75,22.2
+slb_ecs_rds,12,28,priority,1000,10,21,50,35.1
+slb_ecs_rds,12,28,step,1000,20,42,67,27.8

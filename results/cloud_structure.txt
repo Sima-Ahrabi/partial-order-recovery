@@ -1,0 +1,7 @@
+Expert order, task labels, transitive relations, series-parallel or induced N as (a,b,c,d)
+dual_zone_ecs_slb 7 16 ('AuthorizeSecurityGroup', 'CreateVSwitch', 'RunInstances', 'CreateLoadBalancer')
+dual_zone_ecs_slb_rds 10 27 ('AuthorizeSecurityGroup', 'CreateDBInstance', 'ModifySecurityIps', 'CreateAccount')
+eip_slb_ecs 9 20 ('AllocateEipAddress', 'CreateLoadBalancer', 'AssociateEipAddress', 'AddBackendServers')
+simple_ecs 5 8 series-parallel
+slb_ecs_rds 12 34 ('AuthorizeSecurityGroup', 'CreateDBInstance', 'ModifySecurityIps', 'CreateAccount')
+slb_ecs_redis 9 21 ('AuthorizeSecurityGroup', 'CreateVSwitch', 'AddBackendServers', 'CreateInstance')

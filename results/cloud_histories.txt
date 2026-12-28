@@ -1,0 +1,7 @@
+dual_zone_ecs_slb: runs 100, different histories 65, tested calls 2800, answers that differ from the enforced order 0
+dual_zone_ecs_slb_rds: runs 100, different histories 457, tested calls 5500, answers that differ from the enforced order 0
+eip_slb_ecs: runs 100, different histories 410, tested calls 4500, answers that differ from the enforced order 0
+simple_ecs: runs 100, different histories 12, tested calls 1500, answers that differ from the enforced order 0
+slb_ecs_rds: runs 100, different histories 771, tested calls 7800, answers that differ from the enforced order 0
+slb_ecs_redis: runs 100, different histories 335, tested calls 4500, answers that differ from the enforced order 0
+all tested calls 26600

@@ -1,0 +1,53 @@
+
+## simple_ecs: 5 steps; 8 reachable states; relations: experts 8, enforced by the simulator 8
+   experts only: [] | simulator only: []
+   priority runs until the recovered order is exact: median 3, 95% of 1000 repetitions at most 8, largest 20; API calls per run 9.2
+   step     runs until the recovered order is exact: median 4, 95% of 1000 repetitions at most 10, largest 21; API calls per run 8.8
+
+## dual_zone_ecs_slb: 7 steps; 16 reachable states; relations: experts 16, enforced by the simulator 15
+   experts only: [('CreateVSwitch', 'CreateLoadBalancer')] | simulator only: []
+   priority runs until the recovered order is exact: median 5, 95% of 1000 repetitions at most 13, largest 36; API calls per run 15.2
+   step     runs until the recovered order is exact: median 9, 95% of 1000 repetitions at most 30, largest 92; API calls per run 13.9
+
+## eip_slb_ecs: 9 steps; 40 reachable states; relations: experts 20, enforced by the simulator 18
+   experts only: [('CreateVSwitch', 'AssociateEipAddress'), ('CreateVSwitch', 'CreateLoadBalancer')] | simulator only: []
+   priority runs until the recovered order is exact: median 9, 95% of 1000 repetitions at most 24, largest 73; API calls per run 21.5
+   step     runs until the recovered order is exact: median 36, 95% of 1000 repetitions at most 136, largest 370; API calls per run 18.2
+
+## slb_ecs_redis: 9 steps; 34 reachable states; relations: experts 21, enforced by the simulator 20
+   experts only: [('CreateVSwitch', 'CreateLoadBalancer')] | simulator only: []
+   priority runs until the recovered order is exact: median 8, 95% of 1000 repetitions at most 18, largest 41; API calls per run 22.1
+   step     runs until the recovered order is exact: median 15, 95% of 1000 repetitions at most 38, largest 69; API calls per run 19.3
+
+## dual_zone_ecs_slb_rds: 10 steps; 52 reachable states; relations: experts 27, enforced by the simulator 23
+   experts only: [('AuthorizeSecurityGroup', 'ModifySecurityIps'), ('CreateSecurityGroup', 'ModifySecurityIps'), ('CreateVSwitch', 'CreateLoadBalancer'), ('RunInstances', 'ModifySecurityIps')] | simulator only: []
+   priority runs until the recovered order is exact: median 9, 95% of 1000 repetitions at most 18, largest 32; API calls per run 26.0
+   step     runs until the recovered order is exact: median 18, 95% of 1000 repetitions at most 41, largest 75; API calls per run 22.2
+
+## slb_ecs_rds: 12 steps; 108 reachable states; relations: experts 34, enforced by the simulator 28
+   experts only: [('AuthorizeSecurityGroup', 'ModifySecurityIps'), ('CreateSecurityGroup', 'ModifySecurityIps'), ('CreateVSwitch', 'CreateLoadBalancer'), ('CreateVSwitch', 'CreateLoadBalancerHTTPListener'), ('CreateVSwitch', 'StartLoadBalancerListener'), ('RunInstances', 'ModifySecurityIps')] | simulator only: []
+   priority runs until the recovered order is exact: median 10, 95% of 1000 repetitions at most 21, largest 50; API calls per run 35.1
+   step     runs until the recovered order is exact: median 20, 95% of 1000 repetitions at most 42, largest 67; API calls per run 27.8
+
+reasons why the simulator refused a step:
+   AddBackendServers InvalidLoadBalancerId.NotFound 234195
+   AddBackendServers InvalidServerId.NotFound 259870
+   AssociateEipAddress InvalidAllocationId.NotFound 48103
+   AssociateEipAddress InvalidInstanceId.NotFound 49133
+   AuthorizeSecurityGroup InvalidSecurityGroupId.NotFound 234021
+   CreateAccount InvalidDBInstanceId.NotFound 131225
+   CreateDBInstance InvalidVSwitchId.NotFound 50526
+   CreateDBInstance InvalidVpcId.NotFound 30927
+   CreateInstance InvalidVSwitchId.NotFound 20388
+   CreateInstance InvalidVpcId.NotFound 13249
+   CreateLoadBalancer InvalidVpcId.NotFound 88875
+   CreateLoadBalancerHTTPListener InvalidLoadBalancerId.NotFound 47751
+   CreateSecurityGroup InvalidVpcId.NotFound 93151
+   CreateVSwitch InvalidVpcId.NotFound 93382
+   DescribeInstanceAttribute InvalidInstanceId.NotFound 53410
+   ModifySecurityIps InvalidDBInstanceId.NotFound 130954
+   RunInstances InvalidSecurityGroupId.NotFound 72639
+   RunInstances InvalidVSwitchId.NotFound 232611
+   RunInstances SecurityGroupRulesNotConfigured 85818
+   StartLoadBalancerListener InvalidListenerPort.NotFound 27608
+   StartLoadBalancerListener InvalidLoadBalancerId.NotFound 47307

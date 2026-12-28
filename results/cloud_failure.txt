@@ -1,0 +1,9 @@
+dual_zone_ecs_slb tasks 7 valid sequences 9
+Required ordered pairs 16 intersection 16 Algorithm 3.2 15
+Missing [('CreateVSwitch', 'RunInstances')] extra []
+Groups [['AuthorizeSecurityGroup', 'CreateSecurityGroup', 'RunInstances'], ['CreateLoadBalancer', 'CreateVSwitch']]
+('AuthorizeSecurityGroup', 'RunInstances') 823/4536
+('CreateSecurityGroup', 'AuthorizeSecurityGroup') 253/1296
+('CreateSecurityGroup', 'RunInstances') 89/2268
+('CreateVSwitch', 'CreateLoadBalancer') 127/864
+('CreateVSwitch', 'RunInstances') 17/324

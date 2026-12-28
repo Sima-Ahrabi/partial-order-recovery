@@ -1,0 +1,1 @@
+AND(SEQ(x x x x x) SEQ(x x x x x))
