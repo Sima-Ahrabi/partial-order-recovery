@@ -1,0 +1,45 @@
+Table 4: genome workflow, 200000 samples for each number of runs
+== Algorithm 3.2 (column algorithm_correct)
+rule,N,runs,algorithm_correct,intersection_correct
+uniform,13,200000,15896,0
+step,13,200000,103425,0
+priority,13,200000,186170,14890
+uniform,14,200000,29335,0
+step,14,200000,126962,0
+priority,14,200000,192318,23645
+uniform,19,200000,126735,0
+step,19,200000,187776,0
+priority,19,200000,199684,90175
+uniform,20,200000,142642,0
+step,20,200000,191819,0
+priority,20,200000,199803,103716
+uniform,25,200000,186776,0
+step,25,200000,198943,16
+priority,25,200000,199991,157790
+uniform,26,200000,190419,0
+step,26,200000,199378,17
+priority,26,200000,199999,165483
+== Intersection (rule 0 uniform, 1 step-by-step, 2 random priorities)
+rule 0, N=501: exact in 189652 of 200000 = 0.9483
+rule 0, N=502: exact in 189890 of 200000 = 0.9495
+rule 0, N=503: exact in 190134 of 200000 = 0.9507
+rule 0, N=504: exact in 190034 of 200000 = 0.9502
+rule 1, N=112: exact in 189946 of 200000 = 0.9497
+rule 1, N=113: exact in 190463 of 200000 = 0.9523
+rule 2, N=32: exact in 189635 of 200000 = 0.9482
+rule 2, N=33: exact in 191681 of 200000 = 0.9584
+== Inductive Miner of 2013 (the same rules)
+rule 0, N=1034: Inductive Miner correct in 189596 of 200000 = 0.9480
+rule 0, N=1035: Inductive Miner correct in 189713 of 200000 = 0.9486
+rule 0, N=1036: Inductive Miner correct in 189798 of 200000 = 0.9490
+rule 0, N=1037: Inductive Miner correct in 190188 of 200000 = 0.9509
+rule 0, N=1038: Inductive Miner correct in 190302 of 200000 = 0.9515
+rule 0, N=1039: Inductive Miner correct in 190251 of 200000 = 0.9513
+rule 1, N=364: Inductive Miner correct in 188960 of 200000 = 0.9448
+rule 1, N=365: Inductive Miner correct in 189174 of 200000 = 0.9459
+rule 1, N=366: Inductive Miner correct in 190021 of 200000 = 0.9501
+rule 1, N=367: Inductive Miner correct in 190416 of 200000 = 0.9521
+rule 2, N=1489: Inductive Miner correct in 189559 of 200000 = 0.9478
+rule 2, N=1490: Inductive Miner correct in 189711 of 200000 = 0.9486
+rule 2, N=1491: Inductive Miner correct in 189932 of 200000 = 0.9497
+rule 2, N=1492: Inductive Miner correct in 190066 of 200000 = 0.9503

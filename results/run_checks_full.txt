@@ -8,19 +8,30 @@
 100000,94951,164
 100000,96847,174
 100000,96737,193
-== Section 5.2: 95% values of the intersection order (column q95)
+== Section S6: the genome workflow with 1000 repetitions (column q95)
 order,n,series_parallel,max_predecessors,rule,repetitions,median,q95,capped
 pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,uniform,1000,326,507,0
 pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,step,1000,71,113,0
 pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json,41,1,40,priority,1000,20,33,0
-== Section 5.2: 25 and 26 runs
+== Table 4 with 20000 samples: 26, 20 and 14 runs of Algorithm 3.2
 rule,N,runs,algorithm_correct,intersection_correct
-uniform,25,10000,9284,0
-step,25,10000,9954,1
-priority,25,10000,10000,7883
-uniform,26,10000,9512,0
-step,26,10000,9958,0
-priority,26,10000,10000,8299
+uniform,14,20000,2867,0
+step,14,20000,12717,0
+priority,14,20000,19223,2489
+uniform,20,20000,14293,0
+step,20,20000,19220,0
+priority,20,20000,19972,10263
+uniform,26,20000,19055,0
+step,26,20000,19927,2
+priority,26,20000,20000,16597
+== Table 4 with 20000 samples: intersection
+rule 0, N=503: exact in 18988 of 20000 = 0.9494
+rule 1, N=113: exact in 19075 of 20000 = 0.9537
+rule 2, N=33: exact in 19182 of 20000 = 0.9591
+== Table 4 with 20000 samples: Inductive Miner
+rule 0, N=1037: Inductive Miner correct in 18990 of 20000 = 0.9495
+rule 1, N=366: Inductive Miner correct in 18975 of 20000 = 0.9487
+rule 2, N=1492: Inductive Miner correct in 19010 of 20000 = 0.9505
 == Section 5.3: two chains between a first and a last task, 208 runs
 chains 5_25
 rule,N,runs,algorithm_correct,intersection_correct
@@ -100,6 +111,23 @@ priority,700,2000,2000,2000
 uniform,1000,2000,2000,2000
 step,1000,2000,2000,2000
 priority,1000,2000,2000,2000
+uniform,1500,2000,2000,2000
+step,1500,2000,2000,2000
+priority,1500,2000,2000,2000
+rule,N,runs,miner_correct
+uniform,5,2000,0
+uniform,100,2000,0
+uniform,200,2000,0
+uniform,300,2000,0
+uniform,500,2000,0
+uniform,600,2000,8
+uniform,700,2000,166
+uniform,800,2000,825
+uniform,900,2000,1450
+uniform,1000,2000,1830
+uniform,1100,2000,1965
+uniform,1200,2000,1999
+uniform,1500,2000,2000
 == Section S5: checking new runs
 learned_from,method,N,repetitions,false_alarms_new_step,false_alarms_new_priority,false_alarms_new_uniform,false_relations,repetitions_with_missing_relation,exact
 uniform,algorithm,20,1000,0.0227,0.0293,0.0157,0.23,278,722
@@ -132,10 +160,6 @@ step,algorithm,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
 step,intersection,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
 priority,algorithm,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
 priority,intersection,300,1000,0.0000,0.0000,0.0000,0.00,0,1000
-== Section S5: 506, 113 and 33 runs with more samples
-rule 0, N=506: exact in 95093 of 100000 = 0.9509
-rule 1, N=113: exact in 190463 of 200000 = 0.9523
-rule 2, N=33: exact in 191681 of 200000 = 0.9584
 == Section S5: accidental series cuts, 200000 samples
 chains 5 and 25, N=208, step-by-step: samples 200000, correct 2179, with an accidental series cut 197821 (last task of the second chain always last: 197821), correct although there is a cut 0, wrong without a cut 0
 == Proposition 4.3
@@ -396,3 +420,22 @@ k 5 sequences 252 relations 50 seen once 4 next smallest 5
 k 6 sequences 924 relations 72 seen once 4 next smallest 6
 k 7 sequences 3432 relations 98 seen once 4 next smallest 7
 k 8 sequences 12870 relations 128 seen once 4 next smallest 8
+== python/inductive_miner_claim.py
+samples: 20000
+order not series-parallel: 1109
+miner correct: 11325
+intersection correct: 15295
+miner correct, intersection wrong: 0
+miner correct, order not series-parallel: 0
+samples with at most 20 runs: 13386
+  miner correct: 5348
+  intersection correct: 8696
+  Algorithm 3.2 correct: 8535
+  intersection correct, Algorithm 3.2 wrong, order series-parallel: 0
+== python/immediate_successors.py
+uniform, last task of A, then first task of B: two chains 1/70, nine chains 0.00316
+uniform, first task of A, then last task of B: two chains 1/70, nine chains 0.00318
+step-by-step, last task of A, then first task of B: two chains 1/16, nine chains 0.01012
+step-by-step, first task of A, then last task of B: two chains 1/32, nine chains 0.00856
+random priorities, last task of A, then first task of B: two chains 1/5, nine chains 0.04003
+random priorities, first task of A, then last task of B: two chains 1/120, nine chains 0.00227

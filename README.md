@@ -43,7 +43,7 @@ diff -u results/run_checks_full.txt reproduced.txt
 ```
 
 The default command runs the main simulations. The full command also prints the Figure 3
-data, program comparisons and small-order checks. It can take several minutes or longer.
+data, program comparisons and small-order checks. It took about seven minutes on two cores.
 Inspect the output, since some programs report discrepancies as counts rather than exit codes.
 The reference run used g++ 13.3 on Ubuntu 24.04. A different C++ standard library can change
 seeded results. The order of printed sets may also differ.
@@ -52,6 +52,10 @@ Run the following separately.
 
 - **Figure 3.** `python3 python/figure_genome.py --no-tex` creates `genome.pdf` from the saved CSV.
   Omit `--no-tex` to use the original typography with pdfLaTeX, PGF and Latin Modern.
+- **Table 4.** `bash table_4.sh > table_4.txt` repeats all 200,000 samples for each number of runs.
+  It takes about half an hour on two cores.
+- **Check of the Inductive Miner.** Compile `cpp/inductive_miner_genome.cpp` and run, for example,
+  `./inductive_miner_genome print 50 0 1037 | python3 python/check_inductive_miner.py`.
 - **Proofs.** See [lean/README.md](lean/README.md) for the Lean version and scope of the proofs.
 - **External inputs.** See [data/README.md](data/README.md) for the cloud simulator and additional workflows.
 
@@ -80,17 +84,20 @@ Run the following separately.
 | Proposition 4.3, test on 811,267 samples | `cpp/equivalence.cpp` | `run_checks_full.txt` |
 | Table 3 | `python/cloud_runs.py` * | `cloud_runs.txt`, `cloud_runs.csv` |
 | Section 5.1, 26,600 further queries | `python/cloud_histories.py` * | `cloud_histories.txt` |
-| Figure 3 | `cpp/genome_curves.cpp`, `python/figure_genome.py` | `genome_curves.csv` |
-| Section 5.2, 507, 113 and 33 runs | `cpp/real_orders.cpp`, `cpp/genome_thresholds.cpp` | `run_checks_full.txt` |
+| Figure 3 | `cpp/genome_curves.cpp`, `cpp/inductive_miner_genome.cpp`, `python/figure_genome.py` | `genome_curves.csv`, `genome_inductive_miner.csv` |
+| Table 4 and Section S5 | `table_4.sh` with `cpp/genome_curves.cpp`, `cpp/genome_thresholds.cpp`, `cpp/inductive_miner_genome.cpp` | `genome_table_4.txt` |
 | Section 5.2, new runs that are rejected | `cpp/false_alarms.cpp` | `genome_false_alarms.csv` |
 | Section 5.3, seven tasks | `python/cloud_structure.py` *, `python/cloud_failure.py` * | `cloud_structure.txt`, `cloud_failure.txt` |
 | Section 5.3, two chains | `cpp/genome_curves.cpp`, `cpp/why_cut.cpp` | `run_checks_full.txt` |
 | Section S1 | `python/two_orders_exact.py` | `run_checks_full.txt` |
 | Section S2 | `cpp/fast_algorithm.cpp`, `cpp/compare_programs.cpp` | `run_checks_full.txt` |
 | Section S6 | `python/export_orders.py` *, `cpp/real_orders.cpp` | `real_orders.csv` |
-| Section S7 | `python/inductive_miner.py`, `python/miner_1098.py`, `cpp/fast_algorithm.cpp` | `run_checks_full.txt` |
+| Section S7, claims and two chains | `python/inductive_miner_claim.py`, `python/inductive_miner.py`, `python/miner_1098.py`, `cpp/fast_algorithm.cpp` | `run_checks_full.txt` |
+| Section S7, genome workflow | `python/immediate_successors.py` | `run_checks_full.txt` |
+| Section S7, comparison with pm4py | `cpp/inductive_miner_genome.cpp`, `python/check_inductive_miner.py` † | `check_inductive_miner.txt` |
 
 Programs with * need external data that are not included. `data/README.md` says where to get them.
+The program with † uses the library [pm4py](https://pypi.org/project/pm4py/) (license AGPL v3) if it is installed. This library is not part of the repository.
 
 ## Additional validation rows
 

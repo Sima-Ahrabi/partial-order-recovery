@@ -1,0 +1,13 @@
+Section S7: 300 samples of the genome workflow, 50 for each line. pm4py version 2.7.23.18
+== inductive_miner_genome print 50 0 830
+50 samples, miner correct in 24. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.
+== inductive_miner_genome print 50 0 1037
+50 samples, miner correct in 48. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.
+== inductive_miner_genome print 50 1 300
+50 samples, miner correct in 26. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.
+== inductive_miner_genome print 50 1 366
+50 samples, miner correct in 48. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.
+== inductive_miner_genome print 50 2 1230
+50 samples, miner correct in 28. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.
+== inductive_miner_genome print 50 2 1492
+50 samples, miner correct in 49. imbase: 0 different answers. pm4py: 0 different answers. Miner correct but intersection wrong: 0.

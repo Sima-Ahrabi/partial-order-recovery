@@ -1,0 +1,14 @@
+rule,N,runs,miner_correct
+uniform,5,2000,0
+uniform,100,2000,0
+uniform,200,2000,0
+uniform,300,2000,0
+uniform,500,2000,0
+uniform,600,2000,8
+uniform,700,2000,166
+uniform,800,2000,825
+uniform,900,2000,1450
+uniform,1000,2000,1830
+uniform,1100,2000,1965
+uniform,1200,2000,1999
+uniform,1500,2000,2000
