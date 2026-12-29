@@ -1,8 +1,0 @@
-26 uniform runs, 1000 samples: Inductive Miner correct in 0.0%
-507 uniform runs, 1000 samples: Inductive Miner correct in 0.0%
-800 uniform runs, 1000 samples: Inductive Miner correct in 34.1%
-900 uniform runs, 1000 samples: Inductive Miner correct in 72.8%
-1000 uniform runs, 1000 samples: Inductive Miner correct in 92.1%
-1050 uniform runs, 1000 samples: Inductive Miner correct in 96.4%
-1100 uniform runs, 1000 samples: Inductive Miner correct in 97.6%
-1200 uniform runs, 1000 samples: Inductive Miner correct in 99.7%
