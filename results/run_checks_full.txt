@@ -216,10 +216,10 @@ One task x beside a chain of k tasks. Without / with the extra dependency "x bef
 1. Smallest possible sum of the two errors, compared with (1-d)^N (exact)
    n=3, N in (1, 2, 3, 4): cases 180, equal 180
    n=4, N in (1, 2): cases 1896, equal 1896
-2. One task beside a chain of 20 tasks (21 tasks), error at most 5%: necessary runs
-   random priorities 48
-   step-by-step 2414435
-   uniform (conditional bound) 61
+2. One task beside a chain of 19 tasks (20 tasks), error at most 5%: necessary runs
+   random priorities 45
+   step-by-step 1207217
+   uniform (conditional bound) 58
 3. Orders on 4 tasks without the pattern a<c, b<c, b<d are exactly the series-parallel orders
    n=4: orders 40, series-parallel 35, exceptions 0
    n=5: orders 357, series-parallel 223, exceptions 0
@@ -230,9 +230,9 @@ chain of 2 {'uniform': 8, 'random priorities': 7, 'step-by-step': 10}
 chain of 3 {'uniform': 11, 'random priorities': 9, 'step-by-step': 20}
 chain of 4 {'uniform': 14, 'random priorities': 11, 'step-by-step': 41}
 chain of 5 {'uniform': 17, 'random priorities': 13, 'step-by-step': 83}
-chain of 20 {'uniform': 61, 'random priorities': 48, 'step-by-step': 2735279}
-uniform best error with 60 runs 0.05082  with 61 runs 0.04851
-random priorities best error with 47 runs 0.05047  with 48 runs 0.04807
+chain of 19 {'uniform': 58, 'random priorities': 45, 'step-by-step': 1367639}
+uniform best error with 57 runs 0.05099  with 58 runs 0.04857
+random priorities best error with 44 runs 0.05234  with 45 runs 0.04972
 == python/equation_4.py
 n=2: pairs in different parallel parts 2, violations 0
 n=3: pairs in different parallel parts 18, violations 0

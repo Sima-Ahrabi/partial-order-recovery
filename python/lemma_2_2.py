@@ -1,4 +1,4 @@
-"""Exact checks for Section 2: Lemma 2.2, the numbers 48, 61 and 2,414,435, and the intersection order.
+"""Exact checks for Section 2: Lemma 2.2, the numbers 45, 58 and 1,207,217, and the intersection order.
 
 Usage: python3 lemma_2_2.py
 """
@@ -64,15 +64,15 @@ for n, Ns in ((3, (1, 2, 3, 4)), (4, (1, 2))):
                         cases += 1
                         equal += tot == (1 - d) ** N
     print(f"   n={n}, N in {Ns}: cases {cases}, equal {equal}")
-print("2. One task beside a chain of 20 tasks (21 tasks), error at most 5%: necessary runs")
-for name, d in (("random priorities", 1 / 21), ("step-by-step", 2.0**-20)):
+print("2. One task beside a chain of 19 tasks (20 tasks), error at most 5%: necessary runs")
+for name, d in (("random priorities", 1 / 20), ("step-by-step", 2.0**-19)):
     from math import log1p
 
     print("  ", name, ceil(log(10) / -log1p(-d)))
 # With uniform sampling the conditional law under P on the shared support equals the law under Q.
-# For d=1/21 and delta=1/20, the necessary condition becomes (20/21)**N <= 1/19.
-N_uniform = ceil(log(19) / -log1p(-1 / 21))
-assert F(20, 21) ** N_uniform <= F(1, 19) < F(20, 21) ** (N_uniform - 1)
+# For d=1/20 and delta=1/20, the necessary condition becomes (19/20)**N <= 1/19.
+N_uniform = ceil(log(19) / -log1p(-1 / 20))
+assert F(19, 20) ** N_uniform <= F(1, 19) < F(19, 20) ** (N_uniform - 1)
 print("   uniform (conditional bound)", N_uniform)
 print("3. Orders on 4 tasks without the pattern a<c, b<c, b<d are exactly the series-parallel orders")
 

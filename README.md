@@ -70,7 +70,7 @@ Run the following separately.
 | Result | Program | Stored output |
 |---|---|---|
 | Figure 1 | `python/server_example.py` * | `server_example.txt` |
-| Section 1, agent runs and numbers | `python/agent_sequences.py` *, `python/introduction_numbers.py` * | `agent_sequences.txt`, `introduction_numbers.txt` |
+| Section 1 and Section S4, agent runs and numbers | `python/agent_sequences.py` *, `python/introduction_numbers.py` * | `agent_sequences.txt`, `introduction_numbers.txt` |
 | Lemmas 2.1 and 2.2, numbers of Section 2 | `python/lemma_2_1.py`, `python/lemma_2_2.py` | `run_checks_full.txt` |
 | Figure 2 | `python/algorithm_example.py` | `run_checks_full.txt` |
 | Equation (4) and Lemma 3.5, exact checks | `python/equation_4.py`, `python/lemma_3_5.py` | `run_checks_full.txt` |
@@ -78,7 +78,7 @@ Run the following separately.
 | Proposition 3.6 and Theorem 3.7, exact checks | `python/proposition_3_6.py`, `python/proposition_3_6_laws.py` | `run_checks_full.txt` |
 | Section 4, exact checks | `python/section_4.py`, `python/section_4_second.py` | `run_checks_full.txt` |
 | Proposition 4.3, test on 811,267 samples | `cpp/equivalence.cpp` | `run_checks_full.txt` |
-| Table 2 | `python/cloud_runs.py` * | `cloud_runs.txt`, `cloud_runs.csv` |
+| Table 3 | `python/cloud_runs.py` * | `cloud_runs.txt`, `cloud_runs.csv` |
 | Section 5.1, 26,600 further queries | `python/cloud_histories.py` * | `cloud_histories.txt` |
 | Figure 3 | `cpp/genome_curves.cpp`, `python/figure_genome.py` | `genome_curves.csv` |
 | Section 5.2, 507, 113 and 33 runs | `cpp/real_orders.cpp`, `cpp/genome_thresholds.cpp` | `run_checks_full.txt` |

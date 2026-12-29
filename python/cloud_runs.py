@@ -1,4 +1,4 @@
-"""Section 5.1 and Table 2: controlled runs on the public cloud simulator.
+"""Section 5.1 and Table 3: controlled runs on the public cloud simulator.
 
 The scheduler receives no order. It tries tasks, and the simulator refuses a task if a prerequisite is missing.
   priority: one random ranking per run; the first accepted task, from the highest rank down, is the next task.

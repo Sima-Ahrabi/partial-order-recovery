@@ -1,6 +1,7 @@
 """The 60 agent runs: which contain all expert tasks, and which are valid sequences?
 
-Repeated tasks are kept. Actions that are not in the expert order are ignored.
+Also counts the failed runs and, for the scenario with one server, in which orders the two incomparable
+pairs appear (first occurrences). Repeated tasks are kept. Actions that are not in the expert order are ignored.
 Usage: python3 agent_sequences.py REPO
 """
 
@@ -11,6 +12,7 @@ from collections import Counter
 
 root = Path(sys.argv[1]) / "data" / "cloud_iac_dataset"
 totals = Counter()
+seen = Counter()
 for file in sorted((root / "traces").glob("trace_*.json")):
     record = json.loads(file.read_text(encoding="utf-8"))
     name = record["intent"]["intent_type"]
@@ -23,6 +25,12 @@ for file in sorted((root / "traces").glob("trace_*.json")):
     once = covers and len(sequence) == len(tasks)
     valid = once and all(sequence.index(a) < sequence.index(b) for a, b in edges)
     totals["runs"] += 1
+    totals["runs marked as failed"] += record["status"] != "success"
+    if name == "simple_ecs":
+        for other in ("CreateSecurityGroup", "AuthorizeSecurityGroup"):
+            if other in actions:
+                first = actions.index("CreateVSwitch") < actions.index(other)
+                seen["CreateVSwitch before " + other if first else other + " before CreateVSwitch"] += 1
     totals["first subnet before first firewall"] += actions.index("CreateVSwitch") < actions.index(
         "CreateSecurityGroup"
     )
@@ -39,3 +47,4 @@ for file in sorted((root / "traces").glob("trace_*.json")):
         )
 for key, value in totals.items():
     print(key, value)
+print("one server, orders of the incomparable pairs:", dict(seen))

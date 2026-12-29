@@ -70,18 +70,18 @@ def smallest(rule, k):
     return lo
 
 
-for k in (2, 3, 4, 5, 20):
+for k in (2, 3, 4, 5, 19):
     print("chain of", k, {r: smallest(r, k) for r in ("uniform", "random priorities", "step-by-step")})
 for r in ("uniform", "random priorities"):
-    n = smallest(r, 20)
+    n = smallest(r, 19)
     print(
         r,
         "best error with",
         n - 1,
         "runs",
-        round(best(r, 20, n - 1), 5),
+        round(best(r, 19, n - 1), 5),
         " with",
         n,
         "runs",
-        round(best(r, 20, n), 5),
+        round(best(r, 19, n), 5),
     )
